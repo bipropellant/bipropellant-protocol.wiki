@@ -42,7 +42,7 @@ Receiving:
 * implement a mode where non SOM characters between messages cause (TIMEOUT2) to be started, resulting in a _NACK with CI of last received message + 1_.
 
 
-## Higher level prtocol operation
+## Higher level protocol operation
 
 Defined commamnds:
 ```
