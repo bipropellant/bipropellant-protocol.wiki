@@ -15,6 +15,7 @@ This message structure is used to carry commands and data in the DATA portion.
 
 The first byte of the DATA portion is the CMD byte.
 
+CS is such that the sum of all bytes from CI to CS is 00 when ANDed with 0xFF.
 
 ## Low level protocol operation
 
@@ -41,9 +42,9 @@ Receiving:
 * implement a mode where non SOM characters between messages cause (TIMEOUT2) to be started, resulting in a _NACK with CI of last received message + 1_.
 
 
+## Higher level prtocol operation
 
-
-
+Defined commamnds:
 ```
 #define PROTOCOL_CMD_TEST 'T'
 #define PROTOCOL_CMD_TESTRESPONSE 't'
@@ -53,4 +54,10 @@ Receiving:
 #define PROTOCOL_CMD_WRITEVAL 'W'
 ```
 
+PROTOCOL_CMD_TEST will result in a response containing the same DATA, except the CMD byte will have been chnaged to PROTOCOL_CMD_TESTRESPONSE (currently the firmware will actually send TWO responses in this form).
 
+PROTOCOL_CMD_REBOOT will restart the firmware
+
+PROTOCOL_CMD_UNKNOWN will be returned in the case that a message with an unrecognised command is received.
+
+PROTOCOL_CMD_READVAL/PROTOCOL_CMD_WRITEVAL - see following pages.
