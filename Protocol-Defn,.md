@@ -60,4 +60,4 @@ PROTOCOL_CMD_REBOOT will restart the firmware
 
 PROTOCOL_CMD_UNKNOWN will be returned in the case that a message with an unrecognised command is received.
 
-PROTOCOL_CMD_READVAL/PROTOCOL_CMD_WRITEVAL - see following pages.
+PROTOCOL_CMD_READVAL/PROTOCOL_CMD_WRITEVAL - read/write parameters, or perform functions on the firmware see following pages.
