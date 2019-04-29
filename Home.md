@@ -9,3 +9,8 @@ It features two facets
 Both protocols may be active at the same time on the same serial line.
 
 See Protocol Defn page for details of the protocol....
+
+NOTES!!!:
+* Ascii prototcol only works after typing 'unlockASCII' once.
+* If you are no having luck, try 'Fa<cr>' from the Ascii protocol, and check your flash!!! - especially if you upgraded.  The firmware won't work very well if it's limiting current to Zero!.
+
