@@ -6,7 +6,7 @@ The table 'params' defines what happens when a specific code is sent as the code
 
 Each entry in the table is in the form of a PARAMSTAT entry:
 
-```
+```C
 typedef struct tag_PARAMSTAT {
     unsigned char code;     // code in protocol to refer to this
     char *description;          // if non-null, description
