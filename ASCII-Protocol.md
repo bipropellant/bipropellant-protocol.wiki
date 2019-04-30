@@ -8,7 +8,7 @@ The Ascii protocol has a number of basic commands, but also allows access to com
 
 Adding descriptors to the entry enables it int he ascii protocol under the 'F' command, e.g.:
 
-```
+```C
 "posn kp x 100",      "pkp", UI_SHORT
 ```
 
