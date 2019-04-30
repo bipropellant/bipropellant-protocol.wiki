@@ -20,7 +20,7 @@ CS is such that the sum of all bytes from CI to CS is 00 when ANDed with 0xFF.
 ## Low level protocol operation
 
 At a low level, the protocol uses the commands:
-```
+```C
 #define PROTOCOL_CMD_ACK 'A'
 #define PROTOCOL_CMD_NACK 'N'
 ```
@@ -45,7 +45,7 @@ Receiving:
 ## Higher level protocol operation
 
 Defined commamnds:
-```
+```C
 #define PROTOCOL_CMD_TEST 'T'
 #define PROTOCOL_CMD_TESTRESPONSE 't'
 #define PROTOCOL_CMD_REBOOT 'B'
@@ -54,10 +54,10 @@ Defined commamnds:
 #define PROTOCOL_CMD_WRITEVAL 'W'
 ```
 
-PROTOCOL_CMD_TEST will result in a response containing the same DATA, except the CMD byte will have been chnaged to PROTOCOL_CMD_TESTRESPONSE (currently the firmware will actually send TWO responses in this form).
+**PROTOCOL_CMD_TEST** will result in a response containing the same DATA, except the CMD byte will have been chnaged to **PROTOCOL_CMD_TESTRESPONSE** (currently the firmware will actually send TWO responses in this form).
 
-PROTOCOL_CMD_REBOOT will restart the firmware
+**PROTOCOL_CMD_REBOOT** will restart the firmware
 
-PROTOCOL_CMD_UNKNOWN will be returned in the case that a message with an unrecognised command is received.
+**PROTOCOL_CMD_UNKNOWN** will be returned in the case that a message with an unrecognised command is received.
 
-PROTOCOL_CMD_READVAL/PROTOCOL_CMD_WRITEVAL - read/write parameters, or perform functions on the firmware see following pages.
+**PROTOCOL_CMD_READVAL**/**PROTOCOL_CMD_WRITEVAL** - read/write parameters, or perform functions on the firmware see following pages.
