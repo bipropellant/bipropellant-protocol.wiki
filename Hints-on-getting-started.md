@@ -39,7 +39,8 @@ To set PWM directly (no PID control), use subcmd 0x0D or 0x0E to set 'PWMData'.
 send a message containing the first two longs only (unless you want to change the max power settings).
 This will enable PWM write.
 
-To set position, use subcmd 0x04 to set a new position in mm (beware - always read where it believes it is first!)
+To set position, use subcmd 0x04 to set a new position in mm (beware - always read where it believes it is first - it really will try to drive to Canada if you tell it!)
+
 To INCREMENT position (much safer), use subcmd 0x05 to increment the current position by mm.
 
 Note that you can read positon in mm (left and right wheel mm moved), or XYT (subcmd 0x0C) which is a dead reckoning estimation of location (mm) and angle (degrees).
