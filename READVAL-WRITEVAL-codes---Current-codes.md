@@ -1,4 +1,7 @@
+
 The current codes supported are:
+
+# Note: for the latest subcommands, see protocol.c.
 
 ## readable version code - 4 byte (int)?
 ```C
