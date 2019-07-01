@@ -4,7 +4,7 @@ Each message is restricted to 255 bytes of data so that an umambiguous length by
 At the lowest level, every message has the structure (represented by PROTOCOL_MSG2 in protocol.h):
 
 ```
-SOM (02)
+SOM (Start of Message)
 CI (incrementing continuity indicator)
 LEN (len of DATA in bytes: 0-255)
 DATA (data bytes of message).
@@ -12,6 +12,10 @@ CS (checksum = 0 - (CI + LEN + sum of DATA))
 ```
 
 This message structure is used to carry commands and data in the DATA portion.
+
+SOM marks the beginning of a new message. There are two different SOMs: 
+* 0x02: Message will be replied to with ACK by the other side. If no ACK is received, Message will be resend
+* 0x04: Message is not acknowledged, useful for time critical messages.
 
 The first byte of the DATA portion is the CMD byte.
 
